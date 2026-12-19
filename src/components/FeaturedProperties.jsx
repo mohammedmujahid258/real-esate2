@@ -1,5 +1,12 @@
-import { useRef } from 'react';
-import { MapPin, BedDouble, Bath, Maximize } from 'lucide-react';
+import { useRef, useState } from 'react';
+import {
+  MapPin,
+  BedDouble,
+  Bath,
+  Maximize,
+  ArrowUpRight,
+  ArrowRight,
+} from 'lucide-react';
 import { useCardReveal } from '../hooks/useCardReveal';
 import { useSectionReveal } from '../hooks/useSectionReveal';
 
@@ -7,6 +14,7 @@ const FILTER_TABS = ['All', 'Villas', 'Penthouses', 'Apartments'];
 
 export default function FeaturedProperties({
   properties,
+  allProperties = properties,
   activeType,
   activeCity,
   activeBudget,
@@ -16,27 +24,117 @@ export default function FeaturedProperties({
 }) {
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
+  const [spotlightIndex, setSpotlightIndex] = useState(0);
+
   useSectionReveal(sectionRef, {
     headingSelector: '.eyebrow, .section-title, .filter-tabs',
-    paragraphSelector: '',
-    imageSelector: '.property-card__media',
-    bgParallax: true,
+    paragraphSelector: '.featured-split__desc',
+    imageSelector: '.featured-split__img, .property-card__media',
   });
   useCardReveal(gridRef, '.property-card', [properties]);
+
+  const spotlightList = allProperties.slice(0, 3);
+  const activeSpotlight =
+    spotlightList[spotlightIndex % spotlightList.length] || spotlightList[0];
+  const secondarySpotlights = spotlightList
+    .map((item, idx) => ({ item, idx }))
+    .filter(({ idx }) => idx !== spotlightIndex % spotlightList.length);
 
   const showStatusBar = activeCity !== 'All' || activeBudget !== 'All';
 
   return (
-    <section
-      id="properties"
-      ref={sectionRef}
-      className="section section--obsidian section--properties-bg"
-    >
+    <section id="properties" ref={sectionRef} className="section section--charcoal">
       <div className="container">
-        <div className="section-header">
+        {/* Editorial Featured Residence Split (Reference Inspired) */}
+        {activeSpotlight && (
+          <div className="featured-split">
+            <div className="featured-split__info">
+              <div>
+                <span className="eyebrow eyebrow--dark">Featured Residence</span>
+                <h2 className="featured-split__title">{activeSpotlight.title}</h2>
+                <p className="featured-split__loc">
+                  <MapPin size={14} className="icon-gold" />
+                  {activeSpotlight.location}
+                </p>
+
+                <div className="featured-split__specs">
+                  <span>
+                    <BedDouble size={14} /> {activeSpotlight.beds} Beds
+                  </span>
+                  <span>
+                    <Bath size={14} /> {activeSpotlight.baths} Baths
+                  </span>
+                  <span>
+                    <Maximize size={14} /> {activeSpotlight.sqft}
+                  </span>
+                </div>
+
+                <p className="featured-split__desc">
+                  {activeSpotlight.description}
+                </p>
+              </div>
+
+              <div className="featured-split__footer">
+                <button
+                  type="button"
+                  onClick={() => onOpenModal(activeSpotlight)}
+                  className="btn btn--charcoal btn--pill"
+                >
+                  View Details
+                  <ArrowUpRight size={14} />
+                </button>
+                <span className="featured-split__num" aria-hidden="true">
+                  0{(spotlightIndex % spotlightList.length) + 1}
+                </span>
+              </div>
+            </div>
+
+            <div className="featured-split__media">
+              <img
+                src={activeSpotlight.image}
+                alt={activeSpotlight.title}
+                className="featured-split__img"
+              />
+            </div>
+
+            <div className="featured-split__stack">
+              {secondarySpotlights.map(({ item, idx }) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setSpotlightIndex(idx)}
+                  className="featured-mini"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    className="featured-mini__img"
+                  />
+                  <div className="featured-mini__overlay" />
+                  <div className="featured-mini__content">
+                    <div>
+                      <span className="featured-mini__num">0{idx + 1}</span>
+                      <h3 className="featured-mini__title">{item.title}</h3>
+                      <p className="featured-mini__loc">
+                        <MapPin size={12} className="icon-gold" /> {item.location}
+                      </p>
+                    </div>
+                    <span className="circle-arrow" aria-hidden="true">
+                      <ArrowRight size={15} />
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Portfolio Filter & Grid */}
+        <div className="section-header portfolio-header">
           <div>
             <span className="eyebrow">Curated Portfolio</span>
-            <h2 className="section-title">Featured Residences</h2>
+            <h2 className="section-title">All Residences</h2>
           </div>
 
           <div className="filter-tabs">
@@ -45,7 +143,9 @@ export default function FeaturedProperties({
                 key={tab}
                 type="button"
                 onClick={() => onSelectType(tab)}
-                className={`filter-tab ${activeType === tab ? 'filter-tab--active' : ''}`}
+                className={`filter-tab ${
+                  activeType === tab ? 'filter-tab--active' : ''
+                }`}
               >
                 {tab}
               </button>
@@ -91,7 +191,7 @@ export default function FeaturedProperties({
                     src={p.image}
                     loading="lazy"
                     onError={(e) => {
-                      e.currentTarget.src = `https://placehold.co/800x600/15171C/D8B480?text=${encodeURIComponent(
+                      e.currentTarget.src = `https://placehold.co/800x600/171715/C9A36B?text=${encodeURIComponent(
                         p.title
                       )}`;
                     }}
@@ -111,7 +211,8 @@ export default function FeaturedProperties({
 
                     <div className="property-card__specs">
                       <span>
-                        <BedDouble size={14} className="icon-gold" /> {p.beds} Beds
+                        <BedDouble size={14} className="icon-gold" /> {p.beds}{' '}
+                        Beds
                       </span>
                       <span>
                         <Bath size={14} className="icon-gold" /> {p.baths} Baths
@@ -128,6 +229,7 @@ export default function FeaturedProperties({
                     className="btn btn--outline-gold property-card__cta"
                   >
                     View Details
+                    <ArrowUpRight size={14} />
                   </button>
                 </div>
               </article>

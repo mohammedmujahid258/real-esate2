@@ -1,20 +1,20 @@
 import { useState, useMemo, useRef } from 'react';
+import { Home, Percent, TrendingUp, Calendar, ArrowUpRight } from 'lucide-react';
 import { useSectionReveal } from '../hooks/useSectionReveal';
 
 export default function EmiCalculator() {
   const sectionRef = useRef(null);
   useSectionReveal(sectionRef, {
     headingSelector: '.eyebrow, .section-title',
-    paragraphSelector: '.calc-summary__eyebrow',
+    paragraphSelector: '.calc-intro__desc',
     imageSelector: '',
-    blockSelector: '.calc-card',
-    bgParallax: true,
+    blockSelector: '.calc-layout',
   });
 
-  const [priceCr, setPriceCr] = useState(4.5);
+  const [priceCr, setPriceCr] = useState(6.0);
   const [downPct, setDownPct] = useState(20);
-  const [rateAnnual, setRateAnnual] = useState(8.5);
-  const [years, setYears] = useState(20);
+  const [rateAnnual, setRateAnnual] = useState(9.6);
+  const [years, setYears] = useState(19);
 
   const calc = useMemo(() => {
     const totalPrice = priceCr * 10000000;
@@ -40,20 +40,28 @@ export default function EmiCalculator() {
   }, [priceCr, downPct, rateAnnual, years]);
 
   return (
-    <section id="calculator" ref={sectionRef} className="section section--charcoal section--wave-bg">
-      <div className="container container--narrow">
-        <div className="section-center-head">
-          <span className="eyebrow">Financial Planning</span>
-          <h2 className="section-title">Mortgage &amp; EMI Estimator</h2>
-        </div>
+    <section id="calculator" ref={sectionRef} className="section section--ivory">
+      <div className="container">
+        <div className="calc-layout">
+          <div className="calc-intro">
+            <span className="eyebrow eyebrow--dark">Financial Planning</span>
+            <h2 className="section-title section-title--dark">
+              Mortgage &amp; <br />
+              EMI Estimator
+            </h2>
+            <p className="calc-intro__desc">
+              Plan your investment with a transparent, real-time calculator.
+            </p>
+          </div>
 
-        <div className="calc-card">
           <div className="calc-sliders">
             <div className="slider-group">
               <div className="slider-group__head">
-                <label htmlFor="calc-price">Property Price</label>
+                <label htmlFor="calc-price">
+                  <Home size={14} className="icon-gold" /> Property Price
+                </label>
                 <span className="slider-group__val">
-                  ₹{priceCr.toFixed(1)} Cr
+                  ₹{priceCr.toFixed(2)} Cr
                 </span>
               </div>
               <input
@@ -73,7 +81,9 @@ export default function EmiCalculator() {
 
             <div className="slider-group">
               <div className="slider-group__head">
-                <label htmlFor="calc-down">Down Payment (%)</label>
+                <label htmlFor="calc-down">
+                  <Percent size={14} className="icon-gold" /> Down Payment
+                </label>
                 <span className="slider-group__val">{downPct}%</span>
               </div>
               <input
@@ -93,7 +103,9 @@ export default function EmiCalculator() {
 
             <div className="slider-group">
               <div className="slider-group__head">
-                <label htmlFor="calc-rate">Interest Rate (% p.a.)</label>
+                <label htmlFor="calc-rate">
+                  <TrendingUp size={14} className="icon-gold" /> Interest Rate (P.A.)
+                </label>
                 <span className="slider-group__val">
                   {rateAnnual.toFixed(1)}%
                 </span>
@@ -115,7 +127,9 @@ export default function EmiCalculator() {
 
             <div className="slider-group">
               <div className="slider-group__head">
-                <label htmlFor="calc-tenure">Loan Tenure (Years)</label>
+                <label htmlFor="calc-tenure">
+                  <Calendar size={14} className="icon-gold" /> Loan Tenure
+                </label>
                 <span className="slider-group__val">{years} Years</span>
               </div>
               <input
@@ -158,6 +172,7 @@ export default function EmiCalculator() {
               className="btn btn--gold btn--pill calc-summary__cta"
             >
               Speak to a Mortgage Advisor
+              <ArrowUpRight size={14} />
             </a>
           </div>
         </div>

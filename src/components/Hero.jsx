@@ -1,24 +1,54 @@
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Sparkles, MapPin, Home, IndianRupee, Search } from 'lucide-react';
+import { ArrowUpRight, Play } from 'lucide-react';
 import HeroVideoBackground from './HeroVideoBackground';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Hero({ onSearch }) {
-  const [location, setLocation] = useState('All');
-  const [type, setType] = useState('All');
-  const [budget, setBudget] = useState('All');
-
+export default function Hero() {
   const heroRef = useRef(null);
+  const videoRef = useRef(null);
   const parallaxRef = useRef(null);
   const scrimRef = useRef(null);
   const contentRef = useRef(null);
-  const searchRef = useRef(null);
 
   useEffect(() => {
     gsap.ticker.lagSmoothing(0);
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.pause();
+
+    let pendingTime = null;
+    const applySeek = (t) => {
+      const dur = video.duration;
+      if (!Number.isFinite(dur) || dur <= 0) return;
+      const clamped = Math.max(0, Math.min(dur - 0.04, t));
+      if (Math.abs(video.currentTime - clamped) < 0.012) return;
+      if (video.seeking) {
+        pendingTime = clamped;
+        return;
+      }
+      video.currentTime = clamped;
+    };
+
+    const onSeeked = () => {
+      if (pendingTime !== null) {
+        const next = pendingTime;
+        pendingTime = null;
+        applySeek(next);
+      }
+    };
+
+    const onLoadedMetadata = () => {
+      video.pause();
+      ScrollTrigger.refresh();
+    };
+
+    video.addEventListener('seeked', onSeeked);
+    video.addEventListener('loadedmetadata', onLoadedMetadata);
+
     const mm = gsap.matchMedia();
 
     mm.add(
@@ -35,18 +65,28 @@ export default function Hero({ onSearch }) {
           scrollTrigger: {
             trigger: heroRef.current,
             start: 'top top',
-            end: 'bottom top',
-            scrub: 0.6,
+            end: isDesktop ? '+=200%' : '+=150%',
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+            scrub: 0.25,
             invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const dur =
+                Number.isFinite(video.duration) && video.duration > 0
+                  ? video.duration
+                  : 9;
+              applySeek(self.progress * dur);
+            },
           },
         });
 
         tl.fromTo(
           parallaxRef.current,
-          { yPercent: -6, scale: 1.16 },
+          { yPercent: -3, scale: 1.06 },
           {
-            yPercent: isDesktop ? 8 : 4,
-            scale: isDesktop ? 1.28 : 1.22,
+            yPercent: isDesktop ? 4 : 2,
+            scale: isDesktop ? 1.18 : 1.12,
             ease: 'none',
           },
           0
@@ -55,7 +95,7 @@ export default function Hero({ onSearch }) {
             scrimRef.current,
             { opacity: 0.72 },
             {
-              opacity: 1,
+              opacity: 0.94,
               ease: 'none',
             },
             0
@@ -64,18 +104,8 @@ export default function Hero({ onSearch }) {
             contentRef.current,
             { y: 0, opacity: 1 },
             {
-              y: isDesktop ? -36 : -18,
-              opacity: 0.25,
-              ease: 'none',
-            },
-            0
-          )
-          .fromTo(
-            searchRef.current,
-            { y: 0, opacity: 1 },
-            {
-              y: isDesktop ? -16 : -8,
-              opacity: 0.45,
+              y: isDesktop ? -24 : -12,
+              opacity: 0.85,
               ease: 'none',
             },
             0
@@ -85,100 +115,53 @@ export default function Hero({ onSearch }) {
     );
 
     return () => {
+      video.removeEventListener('seeked', onSeeked);
+      video.removeEventListener('loadedmetadata', onLoadedMetadata);
       mm.revert();
     };
   }, []);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    onSearch({ location, type, budget });
-  };
 
   return (
     <section id="hero" className="hero" ref={heroRef}>
       <HeroVideoBackground
         src="/hero-combined.mp4"
         poster="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=85"
+        videoRef={videoRef}
         parallaxRef={parallaxRef}
         scrimRef={scrimRef}
       />
 
-      <div className="container hero__content" ref={contentRef}>
-        <div className="hero__copy animate-fade-up">
-          <div className="hero__badge">
-            <Sparkles size={14} />
-            <span>Private Collection • 2026</span>
-          </div>
-          <h1 className="hero__title">
-            Curated Living in India’s{' '}
-            <span className="hero__title-accent">Finest Addresses</span>
-          </h1>
-          <p className="hero__subtitle">
-            Architectural villas, sky-high penthouses, and bespoke residences
-            across Hyderabad, Mumbai, Bengaluru, and Delhi NCR.
-          </p>
-        </div>
+      <div className="hero__rail" aria-hidden="true">
+        <span className="hero__rail-item hero__rail-item--active">01</span>
+        <span className="hero__rail-item">02</span>
+        <span className="hero__rail-item">03</span>
+        <span className="hero__rail-item">04</span>
       </div>
 
-      <div className="container hero__search-wrap animate-fade-up-delayed" ref={searchRef}>
-        <form onSubmit={handleSubmit} className="search-bar">
-          <div className="search-field">
-            <label htmlFor="search-location" className="search-field__label">
-              <MapPin size={12} /> Location
-            </label>
-            <select
-              id="search-location"
-              value={location}
-              onChange={(e) => setLocation(e.target.value)}
-              className="search-field__select"
-            >
-              <option value="All">All Locations</option>
-              <option value="Hyderabad">Jubilee Hills, Hyderabad</option>
-              <option value="Mumbai">Bandra West, Mumbai</option>
-              <option value="Bengaluru">Indiranagar, Bengaluru</option>
-              <option value="Gurugram">Golf Course Rd, Gurugram</option>
-            </select>
+      <div className="container hero__content" ref={contentRef}>
+        <div className="hero__copy animate-fade-up">
+          <span className="eyebrow">APEX TOWER • ARCHITECTURAL RESIDENCES</span>
+          <h1 className="hero__title">
+            Residences of <br />
+            Architectural <span className="hero__title-accent">Distinction</span>
+          </h1>
+          <p className="hero__subtitle">
+            Curated sky residences, private estates, and architectural homes
+            crafted for timeless living across India’s premier addresses.
+          </p>
+          <div className="hero__actions">
+            <a href="#properties" className="btn btn--gold btn--pill">
+              Explore Project
+              <ArrowUpRight size={15} />
+            </a>
+            <a href="#why-aurelia" className="hero__film-link">
+              <span className="hero__film-icon">
+                <Play size={13} fill="currentColor" />
+              </span>
+              <span>Architectural Overview</span>
+            </a>
           </div>
-
-          <div className="search-field">
-            <label htmlFor="search-type" className="search-field__label">
-              <Home size={12} /> Property Type
-            </label>
-            <select
-              id="search-type"
-              value={type}
-              onChange={(e) => setType(e.target.value)}
-              className="search-field__select"
-            >
-              <option value="All">All Types</option>
-              <option value="Villas">Villas</option>
-              <option value="Penthouses">Penthouses</option>
-              <option value="Apartments">Apartments</option>
-            </select>
-          </div>
-
-          <div className="search-field">
-            <label htmlFor="search-budget" className="search-field__label">
-              <IndianRupee size={12} /> Budget Range
-            </label>
-            <select
-              id="search-budget"
-              value={budget}
-              onChange={(e) => setBudget(e.target.value)}
-              className="search-field__select"
-            >
-              <option value="All">Any Budget</option>
-              <option value="5">Up to ₹5 Cr</option>
-              <option value="10">₹5 Cr – ₹10 Cr</option>
-              <option value="20">₹10 Cr+</option>
-            </select>
-          </div>
-
-          <button type="submit" className="btn btn--gold search-bar__submit">
-            <Search size={16} />
-            Search Residences
-          </button>
-        </form>
+        </div>
       </div>
     </section>
   );

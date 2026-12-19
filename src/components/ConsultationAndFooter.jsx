@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { Compass, Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin, ArrowUpRight, User } from 'lucide-react';
 import { useSectionReveal } from '../hooks/useSectionReveal';
 
 export default function ConsultationAndFooter({ onShowToast }) {
@@ -8,9 +8,9 @@ export default function ConsultationAndFooter({ onShowToast }) {
 
   useSectionReveal(consultRef, {
     headingSelector: '.eyebrow, .section-title',
-    paragraphSelector: '.consultation-box__sub',
+    paragraphSelector: '.consultation-strip__sub',
     imageSelector: '',
-    blockSelector: '.consultation-box',
+    blockSelector: '.consultation-strip',
   });
   useSectionReveal(footerRef, {
     headingSelector: '',
@@ -36,47 +36,69 @@ export default function ConsultationAndFooter({ onShowToast }) {
 
   return (
     <>
-      <section id="consultation" ref={consultRef} className="section section--cream consultation-sec">
-        <div className="container container--narrow">
-          <div className="consultation-box">
-            <div className="consultation-box__head">
-              <span className="eyebrow">Private Consultation</span>
-              <h2 className="section-title">Find your next private residence</h2>
-              <p className="consultation-box__sub">
-                Leave your details and a Senior Property Advisor will reach out
-                within 2 hours.
-              </p>
+      <section
+        id="consultation"
+        ref={consultRef}
+        className="section section--ivory consultation-sec"
+      >
+        <div className="container">
+          <div className="consultation-strip">
+            <div className="consultation-strip__head">
+              <span className="eyebrow eyebrow--dark">Private Consultation</span>
+              <h2 className="section-title section-title--dark">
+                Find Your Next Private Residence
+              </h2>
             </div>
 
-            <form onSubmit={handleSubmit} className="consultation-form">
-              <input
-                type="text"
-                required
-                placeholder="Full Name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="form-input"
-              />
-              <input
-                type="tel"
-                required
-                placeholder="Phone Number (+91)"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="form-input"
-              />
-              <input
-                type="email"
-                required
-                placeholder="Email Address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="form-input"
-              />
-              <button type="submit" className="btn btn--gold consultation-form__btn">
-                Request Private Callback
-              </button>
-            </form>
+            <div className="consultation-strip__right">
+              <p className="consultation-strip__sub">
+                Share your requirements and a Senior Property Advisor will reach
+                out within 2 hours.
+              </p>
+
+              <form onSubmit={handleSubmit} className="consultation-form">
+                <div className="input-wrap">
+                  <User size={14} className="input-wrap__icon" />
+                  <input
+                    type="text"
+                    required
+                    placeholder="Full Name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="form-input form-input--ivory"
+                  />
+                </div>
+                <div className="input-wrap">
+                  <Phone size={14} className="input-wrap__icon" />
+                  <input
+                    type="tel"
+                    required
+                    placeholder="Phone (+91)"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className="form-input form-input--ivory"
+                  />
+                </div>
+                <div className="input-wrap">
+                  <Mail size={14} className="input-wrap__icon" />
+                  <input
+                    type="email"
+                    required
+                    placeholder="Email Address"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="form-input form-input--ivory"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="btn btn--charcoal btn--pill consultation-form__btn"
+                >
+                  Request Private Callback
+                  <ArrowUpRight size={14} />
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </section>
@@ -86,14 +108,14 @@ export default function ConsultationAndFooter({ onShowToast }) {
           <div className="footer__grid">
             <div className="footer__brand">
               <div className="footer__logo">
-                <div className="brand__icon brand__icon--sm">
-                  <Compass size={16} />
-                </div>
-                <span className="footer__logo-text">AURELIA ESTATES</span>
+                <span className="brand__monogram" aria-hidden="true">
+                  A
+                </span>
+                <span className="footer__logo-text">APEX TOWER</span>
               </div>
               <p className="footer__desc">
-                India’s premier luxury real estate advisory specializing in
-                architectural residences, penthouses, and private estates.
+                Architectural sky residences, private estates, and bespoke homes
+                across India’s premier addresses.
               </p>
             </div>
 
@@ -107,7 +129,7 @@ export default function ConsultationAndFooter({ onShowToast }) {
                   <a href="#neighborhoods">Prime Neighborhoods</a>
                 </li>
                 <li>
-                  <a href="#why-aurelia">Why Aurelia</a>
+                  <a href="#why-aurelia">Architecture</a>
                 </li>
                 <li>
                   <a href="#calculator">EMI Calculator</a>
@@ -122,7 +144,7 @@ export default function ConsultationAndFooter({ onShowToast }) {
                   <Phone size={15} className="icon-gold" /> +91 40 4890 1234
                 </li>
                 <li>
-                  <Mail size={15} className="icon-gold" /> concierge@aureliaestates.in
+                  <Mail size={15} className="icon-gold" /> concierge@apextower.in
                 </li>
                 <li>
                   <MapPin size={15} className="icon-gold shrink-0" /> Road No. 36,
@@ -133,8 +155,8 @@ export default function ConsultationAndFooter({ onShowToast }) {
           </div>
 
           <div className="footer__bottom">
-            <p>&copy; 2026 Aurelia Estates. All rights reserved.</p>
-            <p>RERA Registered Real Estate Advisory • India</p>
+            <p>&copy; 2026 Apex Tower. All rights reserved.</p>
+            <p>Private Architectural Real Estate Advisory • India</p>
           </div>
         </div>
       </footer>

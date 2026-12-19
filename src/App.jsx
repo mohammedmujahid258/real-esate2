@@ -89,10 +89,11 @@ export default function App() {
     <div className="app-shell">
       <Navbar onResetFilter={() => setActiveType('All')} />
       <main>
-        <Hero onSearch={handleSearch} />
+        <Hero />
         <StatsStrip />
         <FeaturedProperties
           properties={filteredProperties}
+          allProperties={PROPERTIES}
           activeType={activeType}
           activeCity={activeCity}
           activeBudget={activeBudget}

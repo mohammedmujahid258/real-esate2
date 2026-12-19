@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Compass, Calendar, Menu, X } from 'lucide-react';
+import { Calendar, Menu, X, ArrowUpRight } from 'lucide-react';
 
 export default function Navbar({ onResetFilter }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -17,29 +17,30 @@ export default function Navbar({ onResetFilter }) {
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="container navbar__inner">
         <a href="#hero" className="brand">
-          <div className="brand__icon">
-            <Compass size={16} />
-          </div>
+          <span className="brand__monogram" aria-hidden="true">
+            A
+          </span>
           <div className="brand__text">
-            <span className="brand__name">AURELIA</span>
-            <span className="brand__sub">Estates</span>
+            <span className="brand__name">APEX TOWER</span>
+            <span className="brand__sub">Residences</span>
           </div>
         </a>
 
-        <nav className="nav-links">
-          <a href="#properties">Buy</a>
+        <nav className="nav-links" aria-label="Primary navigation">
           <a href="#properties" onClick={onResetFilter}>
-            Rent
+            Residences
           </a>
-          <a href="#properties">Projects</a>
           <a href="#neighborhoods">Neighborhoods</a>
-          <a href="#why-aurelia">About</a>
+          <a href="#why-aurelia">Architecture</a>
+          <a href="#calculator">Estimator</a>
+          <a href="#consultation">Contact</a>
         </nav>
 
         <div className="nav-actions">
           <a href="#consultation" className="btn btn--gold btn--pill nav-cta">
             <Calendar size={14} />
             Schedule Viewing
+            <ArrowUpRight size={14} />
           </a>
           <button
             type="button"
@@ -48,45 +49,65 @@ export default function Navbar({ onResetFilter }) {
             className="mobile-toggle"
             onClick={() => setMobileOpen((prev) => !prev)}
           >
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
-      {mobileOpen && (
-        <div className="mobile-menu">
-          <nav className="container mobile-menu__nav">
-            <a href="#properties" onClick={closeMobile}>
-              Buy
-            </a>
-            <a
-              href="#properties"
-              onClick={() => {
-                onResetFilter();
-                closeMobile();
-              }}
-            >
-              Rent
-            </a>
-            <a href="#properties" onClick={closeMobile}>
-              Projects
-            </a>
-            <a href="#neighborhoods" onClick={closeMobile}>
-              Neighborhoods
-            </a>
-            <a href="#why-aurelia" onClick={closeMobile}>
-              About
-            </a>
-            <a
-              href="#consultation"
-              onClick={closeMobile}
-              className="btn btn--gold btn--pill mobile-menu__cta"
-            >
-              Schedule Viewing
-            </a>
-          </nav>
-        </div>
-      )}
+      <div
+        className={`mobile-menu ${mobileOpen ? 'mobile-menu--open' : ''}`}
+        aria-hidden={!mobileOpen}
+      >
+        <nav className="container mobile-menu__nav" aria-label="Mobile navigation">
+          <a
+            href="#properties"
+            tabIndex={mobileOpen ? 0 : -1}
+            onClick={() => {
+              onResetFilter();
+              closeMobile();
+            }}
+          >
+            Residences
+          </a>
+          <a
+            href="#neighborhoods"
+            tabIndex={mobileOpen ? 0 : -1}
+            onClick={closeMobile}
+          >
+            Neighborhoods
+          </a>
+          <a
+            href="#why-aurelia"
+            tabIndex={mobileOpen ? 0 : -1}
+            onClick={closeMobile}
+          >
+            Architecture
+          </a>
+          <a
+            href="#calculator"
+            tabIndex={mobileOpen ? 0 : -1}
+            onClick={closeMobile}
+          >
+            Estimator
+          </a>
+          <a
+            href="#consultation"
+            tabIndex={mobileOpen ? 0 : -1}
+            onClick={closeMobile}
+          >
+            Contact
+          </a>
+          <a
+            href="#consultation"
+            tabIndex={mobileOpen ? 0 : -1}
+            onClick={closeMobile}
+            className="btn btn--gold btn--pill mobile-menu__cta"
+          >
+            Schedule Viewing
+            <ArrowUpRight size={14} />
+          </a>
+        </nav>
+      </div>
     </header>
   );
 }

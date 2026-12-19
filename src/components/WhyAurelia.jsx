@@ -85,7 +85,7 @@ export default function WhyAurelia() {
           </div>
 
           <div className="why-content">
-            <span className="eyebrow eyebrow--dark">The Aurelia Standard</span>
+            <span className="eyebrow eyebrow--dark">The Apex Standard</span>
             <h2 className="section-title section-title--dark">
               Architectural integrity meets{' '}
               <span className="italic">discreet advisory.</span>
