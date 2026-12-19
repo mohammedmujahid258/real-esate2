@@ -1,27 +1,27 @@
 import { useRef } from 'react';
-import { Building2, Compass, ShieldCheck, Calculator } from 'lucide-react';
+import { Layers, Gem, Leaf, BarChart2 } from 'lucide-react';
 import { useCardReveal } from '../hooks/useCardReveal';
 
 const PROJECT_HIGHLIGHTS = [
   {
-    icon: Building2,
-    title: 'Curated Residences',
-    desc: 'Villas, Penthouses & Sky Homes',
+    icon: Layers,
+    title: 'Verified Residences',
+    desc: 'Legal, RERA & Title Verified',
   },
   {
-    icon: Compass,
+    icon: Gem,
     title: 'Architectural Curation',
     desc: 'Design-led living spaces',
   },
   {
-    icon: ShieldCheck,
+    icon: Leaf,
     title: 'Private Advisory',
-    desc: 'Discreet & by appointment',
+    desc: 'Discreet & Personalized',
   },
   {
-    icon: Calculator,
+    icon: BarChart2,
     title: 'Financial Planning',
-    desc: 'Transparent EMI & loan guidance',
+    desc: 'Mortgage, EMI & Wealth Guidance',
   },
 ];
 
@@ -36,7 +36,7 @@ export default function StatsStrip() {
           {PROJECT_HIGHLIGHTS.map(({ icon: Icon, title, desc }) => (
             <div key={title} className="stat-item">
               <div className="stat-item__icon">
-                <Icon size={20} strokeWidth={1.6} />
+                <Icon size={22} strokeWidth={1.6} />
               </div>
               <div className="stat-item__copy">
                 <div className="stat-item__value">{title}</div>

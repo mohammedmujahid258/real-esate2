@@ -20,7 +20,7 @@ export default function Testimonials() {
     setActiveIdx((i) => (i + 1) % TESTIMONIALS.length);
 
   return (
-    <section ref={sectionRef} className="section section--charcoal stories-sec">
+    <section id="stories" ref={sectionRef} className="section section--charcoal stories-sec">
       <div className="container">
         <div className="stories-grid">
           <div className="stories-head">

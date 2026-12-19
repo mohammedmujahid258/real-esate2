@@ -1,5 +1,14 @@
-import { useState, useEffect } from 'react';
-import { Calendar, Menu, X, ArrowUpRight } from 'lucide-react';
+import { useState, useEffect, useCallback } from 'react';
+import { X, ArrowUpRight } from 'lucide-react';
+
+const NAV_ITEMS = [
+  { label: 'Buy', target: 'properties', reset: true },
+  { label: 'Rent', target: 'properties', reset: true },
+  { label: 'Projects', target: 'properties', reset: false },
+  { label: 'Neighborhoods', target: 'neighborhoods', reset: false },
+  { label: 'Insights', target: 'calculator', reset: false },
+  { label: 'About', target: 'stories', reset: false },
+];
 
 export default function Navbar({ onResetFilter }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -7,40 +16,76 @@ export default function Navbar({ onResetFilter }) {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const closeMobile = () => setMobileOpen(false);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
+  const navigateTo = useCallback(
+    (e, targetId, shouldReset = false) => {
+      e.preventDefault();
+      if (shouldReset && onResetFilter) onResetFilter();
+      setMobileOpen(false);
+
+      if (targetId === 'hero') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    },
+    [onResetFilter]
+  );
 
   return (
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="container navbar__inner">
-        <a href="#hero" className="brand">
+        <a
+          href="#hero"
+          className="brand"
+          onClick={(e) => navigateTo(e, 'hero')}
+        >
           <span className="brand__monogram" aria-hidden="true">
             A
           </span>
           <div className="brand__text">
             <span className="brand__name">APEX TOWER</span>
-            <span className="brand__sub">Residences</span>
+            <span className="brand__sub">ESTATES</span>
           </div>
         </a>
 
         <nav className="nav-links" aria-label="Primary navigation">
-          <a href="#properties" onClick={onResetFilter}>
-            Residences
-          </a>
-          <a href="#neighborhoods">Neighborhoods</a>
-          <a href="#why-aurelia">Architecture</a>
-          <a href="#calculator">Estimator</a>
-          <a href="#consultation">Contact</a>
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.label}
+              href={`#${item.target}`}
+              onClick={(e) => navigateTo(e, item.target, item.reset)}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
         <div className="nav-actions">
-          <a href="#consultation" className="btn btn--gold btn--pill nav-cta">
-            <Calendar size={14} />
-            Schedule Viewing
-            <ArrowUpRight size={14} />
+          <a
+            href="#consultation"
+            className="nav-cta"
+            onClick={(e) => navigateTo(e, 'consultation')}
+          >
+            <span>Schedule Viewing</span>
+            <ArrowUpRight size={14} strokeWidth={1.75} />
           </a>
           <button
             type="button"
@@ -49,7 +94,15 @@ export default function Navbar({ onResetFilter }) {
             className="mobile-toggle"
             onClick={() => setMobileOpen((prev) => !prev)}
           >
-            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+            {mobileOpen ? (
+              <X size={20} strokeWidth={1.6} />
+            ) : (
+              <span className="burger-lines" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            )}
           </button>
         </div>
       </div>
@@ -59,48 +112,20 @@ export default function Navbar({ onResetFilter }) {
         aria-hidden={!mobileOpen}
       >
         <nav className="container mobile-menu__nav" aria-label="Mobile navigation">
-          <a
-            href="#properties"
-            tabIndex={mobileOpen ? 0 : -1}
-            onClick={() => {
-              onResetFilter();
-              closeMobile();
-            }}
-          >
-            Residences
-          </a>
-          <a
-            href="#neighborhoods"
-            tabIndex={mobileOpen ? 0 : -1}
-            onClick={closeMobile}
-          >
-            Neighborhoods
-          </a>
-          <a
-            href="#why-aurelia"
-            tabIndex={mobileOpen ? 0 : -1}
-            onClick={closeMobile}
-          >
-            Architecture
-          </a>
-          <a
-            href="#calculator"
-            tabIndex={mobileOpen ? 0 : -1}
-            onClick={closeMobile}
-          >
-            Estimator
-          </a>
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.label}
+              href={`#${item.target}`}
+              tabIndex={mobileOpen ? 0 : -1}
+              onClick={(e) => navigateTo(e, item.target, item.reset)}
+            >
+              {item.label}
+            </a>
+          ))}
           <a
             href="#consultation"
             tabIndex={mobileOpen ? 0 : -1}
-            onClick={closeMobile}
-          >
-            Contact
-          </a>
-          <a
-            href="#consultation"
-            tabIndex={mobileOpen ? 0 : -1}
-            onClick={closeMobile}
+            onClick={(e) => navigateTo(e, 'consultation')}
             className="btn btn--gold btn--pill mobile-menu__cta"
           >
             Schedule Viewing

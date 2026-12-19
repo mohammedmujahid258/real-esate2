@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { Phone, Mail, MapPin, ArrowUpRight, User } from 'lucide-react';
+import { Phone, Mail, MapPin, ArrowUpRight, User, Instagram, Linkedin, Globe } from 'lucide-react';
 import { useSectionReveal } from '../hooks/useSectionReveal';
 
 export default function ConsultationAndFooter({ onShowToast }) {
@@ -41,12 +41,22 @@ export default function ConsultationAndFooter({ onShowToast }) {
         ref={consultRef}
         className="section section--ivory consultation-sec"
       >
-        <div className="container">
+        <svg
+          className="consult-bg-waves"
+          viewBox="0 0 1200 220"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M-40 180C220 90 480 210 760 120C980 50 1120 130 1260 60" stroke="currentColor" strokeWidth="1" />
+          <path d="M-40 205C240 115 500 235 780 145C1000 75 1140 155 1280 85" stroke="currentColor" strokeWidth="1" />
+        </svg>
+        <div className="container consult-inner">
           <div className="consultation-strip">
             <div className="consultation-strip__head">
               <span className="eyebrow eyebrow--dark">Private Consultation</span>
               <h2 className="section-title section-title--dark">
-                Find Your Next Private Residence
+                Find Your Next <br />
+                Private Residence
               </h2>
             </div>
 
@@ -114,8 +124,8 @@ export default function ConsultationAndFooter({ onShowToast }) {
                 <span className="footer__logo-text">APEX TOWER</span>
               </div>
               <p className="footer__desc">
-                Architectural sky residences, private estates, and bespoke homes
-                across India’s premier addresses.
+                India’s premier luxury real estate advisory specializing in
+                architectural residences, penthouses, and private estates.
               </p>
             </div>
 
@@ -129,7 +139,7 @@ export default function ConsultationAndFooter({ onShowToast }) {
                   <a href="#neighborhoods">Prime Neighborhoods</a>
                 </li>
                 <li>
-                  <a href="#why-aurelia">Architecture</a>
+                  <a href="#properties">Projects</a>
                 </li>
                 <li>
                   <a href="#calculator">EMI Calculator</a>
@@ -138,25 +148,62 @@ export default function ConsultationAndFooter({ onShowToast }) {
             </div>
 
             <div>
+              <h4 className="footer__heading">Company</h4>
+              <ul className="footer__links">
+                <li>
+                  <a href="#stories">About Apex Tower</a>
+                </li>
+                <li>
+                  <a href="#consultation">Our Advisors</a>
+                </li>
+                <li>
+                  <a href="#calculator">Insights</a>
+                </li>
+                <li>
+                  <a href="#consultation">Careers</a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
               <h4 className="footer__heading">Contact</h4>
               <ul className="footer__contact">
                 <li>
-                  <Phone size={15} className="icon-gold" /> +91 40 4890 1234
+                  <Phone size={14} className="icon-gold" /> +91 40 4890 1234
                 </li>
                 <li>
-                  <Mail size={15} className="icon-gold" /> concierge@apextower.in
+                  <Mail size={14} className="icon-gold" /> concierge@apextower.in
                 </li>
                 <li>
-                  <MapPin size={15} className="icon-gold shrink-0" /> Road No. 36,
+                  <MapPin size={14} className="icon-gold shrink-0" /> Road No. 36,
                   Jubilee Hills, Hyderabad
                 </li>
               </ul>
+            </div>
+
+            <div>
+              <h4 className="footer__heading">Follow</h4>
+              <div className="footer__socials">
+                <a href="#hero" aria-label="Instagram" className="footer__social-btn">
+                  <Instagram size={15} />
+                </a>
+                <a href="#hero" aria-label="LinkedIn" className="footer__social-btn">
+                  <Linkedin size={15} />
+                </a>
+                <a href="#hero" aria-label="Website" className="footer__social-btn">
+                  <Globe size={15} />
+                </a>
+              </div>
             </div>
           </div>
 
           <div className="footer__bottom">
             <p>&copy; 2026 Apex Tower. All rights reserved.</p>
-            <p>Private Architectural Real Estate Advisory • India</p>
+            <div className="footer__legal">
+              <a href="#hero">Privacy</a>
+              <a href="#hero">Terms</a>
+              <a href="#hero">RERA Disclosure</a>
+            </div>
           </div>
         </div>
       </footer>

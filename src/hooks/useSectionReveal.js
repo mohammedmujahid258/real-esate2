@@ -78,23 +78,24 @@ export function useSectionReveal(sectionRef, options = {}) {
         ? gsap.utils.toArray(imageSelector, section)
         : [];
       if (images.length) {
-        gsap.fromTo(
-          images,
-          { opacity: 0.25, scale: 1.1 },
-          {
-            opacity: 1,
-            scale: 1,
-            duration: 0.95,
-            stagger: 0.1,
-            ease: 'power2.out',
+        images.forEach((img) => {
+          const imgTl = gsap.timeline({
             scrollTrigger: {
-              trigger: section,
-              start: 'top 86%',
-              toggleActions: 'play none none reverse',
+              trigger: img,
+              start: 'top 92%',
+              end: 'bottom top',
+              scrub: 0.9,
               invalidateOnRefresh: true,
             },
-          }
-        );
+          });
+          imgTl
+            .fromTo(
+              img,
+              { scale: 1.0 },
+              { scale: 1.06, ease: 'sine.inOut', duration: 0.65 }
+            )
+            .to(img, { scale: 1.02, ease: 'sine.out', duration: 0.35 });
+        });
       }
 
       const blocks = blockSelector

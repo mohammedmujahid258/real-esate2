@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Play } from 'lucide-react';
@@ -12,6 +12,11 @@ export default function Hero() {
   const parallaxRef = useRef(null);
   const scrimRef = useRef(null);
   const contentRef = useRef(null);
+  const [videoSrc] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768
+      ? '/hero-combined-mobile.mp4'
+      : '/hero-combined.mp4'
+  );
 
   useEffect(() => {
     gsap.ticker.lagSmoothing(0);
@@ -83,20 +88,32 @@ export default function Hero() {
 
         tl.fromTo(
           parallaxRef.current,
-          { yPercent: -3, scale: 1.06 },
+          { yPercent: 0, scale: 1.0 },
           {
-            yPercent: isDesktop ? 4 : 2,
-            scale: isDesktop ? 1.18 : 1.12,
-            ease: 'none',
+            yPercent: isDesktop ? 2 : 1,
+            scale: isDesktop ? 1.12 : 1.07,
+            ease: 'sine.inOut',
+            duration: 0.75,
           },
           0
         )
+          .to(
+            parallaxRef.current,
+            {
+              yPercent: isDesktop ? 3 : 1.5,
+              scale: isDesktop ? 1.08 : 1.04,
+              ease: 'sine.out',
+              duration: 0.25,
+            },
+            0.75
+          )
           .fromTo(
             scrimRef.current,
             { opacity: 0.72 },
             {
               opacity: 0.94,
-              ease: 'none',
+              ease: 'sine.inOut',
+              duration: 1,
             },
             0
           )
@@ -104,9 +121,10 @@ export default function Hero() {
             contentRef.current,
             { y: 0, opacity: 1 },
             {
-              y: isDesktop ? -24 : -12,
-              opacity: 0.85,
-              ease: 'none',
+              y: isDesktop ? -20 : -10,
+              opacity: 0.88,
+              ease: 'sine.out',
+              duration: 1,
             },
             0
           );
@@ -124,7 +142,7 @@ export default function Hero() {
   return (
     <section id="hero" className="hero" ref={heroRef}>
       <HeroVideoBackground
-        src="/hero-combined.mp4"
+        src={videoSrc}
         poster="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=85"
         videoRef={videoRef}
         parallaxRef={parallaxRef}
@@ -140,25 +158,27 @@ export default function Hero() {
 
       <div className="container hero__content" ref={contentRef}>
         <div className="hero__copy animate-fade-up">
-          <span className="eyebrow">APEX TOWER • ARCHITECTURAL RESIDENCES</span>
+          <span className="eyebrow">LUXURY REAL ESTATE ADVISORY</span>
           <h1 className="hero__title">
             Residences of <br />
-            Architectural <span className="hero__title-accent">Distinction</span>
+            Architectural <br />
+            <span className="hero__title-accent">Distinction</span>
           </h1>
           <p className="hero__subtitle">
-            Curated sky residences, private estates, and architectural homes
-            crafted for timeless living across India’s premier addresses.
+            Curated luxury homes, private estates, and signature residences
+            across India’s most coveted neighborhoods.
           </p>
           <div className="hero__actions">
             <a href="#properties" className="btn btn--gold btn--pill">
-              Explore Project
+              Explore Residences
               <ArrowUpRight size={15} />
             </a>
-            <a href="#why-aurelia" className="hero__film-link">
+            <a href="#properties" className="hero__film-link">
               <span className="hero__film-icon">
-                <Play size={13} fill="currentColor" />
+                <Play size={12} strokeWidth={1.6} />
               </span>
-              <span>Architectural Overview</span>
+              <span>Watch the Film</span>
+              <span className="hero__film-time">1:28</span>
             </a>
           </div>
         </div>

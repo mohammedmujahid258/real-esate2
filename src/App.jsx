@@ -1,11 +1,11 @@
-import { useState, useMemo, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PROPERTIES } from './data/properties';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import StatsStrip from './components/StatsStrip';
 import FeaturedProperties from './components/FeaturedProperties';
-import WhyAurelia from './components/WhyAurelia';
+import ArchitecturalCarousel from './components/ArchitecturalCarousel';
 import Neighborhoods from './components/Neighborhoods';
 import EmiCalculator from './components/EmiCalculator';
 import Testimonials from './components/Testimonials';
@@ -14,10 +14,8 @@ import PropertyModal from './components/PropertyModal';
 import Toast from './components/Toast';
 
 export default function App() {
-  const [activeType, setActiveType] = useState('All');
-  const [activeCity, setActiveCity] = useState('All');
-  const [activeBudget, setActiveBudget] = useState('All');
   const [selectedProperty, setSelectedProperty] = useState(null);
+  const [spotlightIndex, setSpotlightIndex] = useState(0);
   const [toast, setToast] = useState({
     visible: false,
     title: 'Request Confirmed',
@@ -39,42 +37,13 @@ export default function App() {
     }, 4500);
   }, []);
 
-  const filteredProperties = useMemo(() => {
-    return PROPERTIES.filter((p) => {
-      const matchType = activeType === 'All' || p.type === activeType;
-      const matchCity = activeCity === 'All' || p.city === activeCity;
-      let matchBudget = true;
-      if (activeBudget === '5') matchBudget = p.priceCr <= 5;
-      else if (activeBudget === '10')
-        matchBudget = p.priceCr > 5 && p.priceCr <= 10;
-      else if (activeBudget === '20') matchBudget = p.priceCr > 10;
-      return matchType && matchCity && matchBudget;
-    });
-  }, [activeType, activeCity, activeBudget]);
-
-  const scrollToProperties = () => {
+  const handleSelectCity = (city) => {
+    const matchIdx = PROPERTIES.findIndex((p) => p.city === city);
+    if (matchIdx !== -1) {
+      setSpotlightIndex(matchIdx % 3);
+    }
     const el = document.getElementById('properties');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const handleSearch = ({ location, type, budget }) => {
-    setActiveCity(location);
-    setActiveType(type);
-    setActiveBudget(budget);
-    scrollToProperties();
-  };
-
-  const handleSelectCity = (city) => {
-    setActiveCity(city);
-    setActiveBudget('All');
-    setActiveType('All');
-    scrollToProperties();
-  };
-
-  const handleResetFilters = () => {
-    setActiveType('All');
-    setActiveCity('All');
-    setActiveBudget('All');
   };
 
   const handleModalInquiry = (title) => {
@@ -87,21 +56,17 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <Navbar onResetFilter={() => setActiveType('All')} />
+      <Navbar onResetFilter={() => setSpotlightIndex(0)} />
       <main>
         <Hero />
         <StatsStrip />
         <FeaturedProperties
-          properties={filteredProperties}
-          allProperties={PROPERTIES}
-          activeType={activeType}
-          activeCity={activeCity}
-          activeBudget={activeBudget}
-          onSelectType={setActiveType}
-          onResetFilters={handleResetFilters}
+          properties={PROPERTIES}
+          spotlightIndex={spotlightIndex}
+          onChangeSpotlight={setSpotlightIndex}
           onOpenModal={setSelectedProperty}
         />
-        <WhyAurelia />
+        <ArchitecturalCarousel onOpenModal={setSelectedProperty} />
         <Neighborhoods onSelectCity={handleSelectCity} />
         <EmiCalculator />
         <Testimonials />

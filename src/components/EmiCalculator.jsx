@@ -40,8 +40,8 @@ export default function EmiCalculator() {
   }, [priceCr, downPct, rateAnnual, years]);
 
   return (
-    <section id="calculator" ref={sectionRef} className="section section--ivory">
-      <div className="container">
+    <section id="calculator" ref={sectionRef} className="section section--ivory calc-sec">
+      <div className="container calc-inner">
         <div className="calc-layout">
           <div className="calc-intro">
             <span className="eyebrow eyebrow--dark">Financial Planning</span>
