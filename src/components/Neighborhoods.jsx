@@ -96,6 +96,7 @@ export default function Neighborhoods({ onSelectCity }) {
               loading="lazy"
               className="enclave-showcase__img"
             />
+            <div className="enclave-showcase__fade" aria-hidden="true" />
           </div>
 
           <div className="enclave-panel">
