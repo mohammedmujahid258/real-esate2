@@ -188,8 +188,7 @@ export const NEIGHBORHOODS = [
     region: 'Hyderabad',
     name: 'Jubilee Hills',
     listings: '18 Exclusive Listings',
-    image:
-      'https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=800&q=80',
+    image: '/charminar.jpg',
   },
   {
     city: 'Mumbai',
