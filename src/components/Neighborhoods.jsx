@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
 import { NEIGHBORHOODS } from '../data/properties';
 import { useSectionReveal } from '../hooks/useSectionReveal';
+import GoldCurvesBg from './GoldCurvesBg';
 
 const ENCLAVE_DETAILS = {
   Hyderabad: {
@@ -53,8 +54,9 @@ export default function Neighborhoods({ onSelectCity }) {
     setActiveIdx((i) => (i + 1) % NEIGHBORHOODS.length);
 
   return (
-    <section id="neighborhoods" ref={sectionRef} className="section section--charcoal">
-      <div className="container">
+    <section id="neighborhoods" ref={sectionRef} className="section section--charcoal dark-curves-sec">
+      <GoldCurvesBg variant="horizon" />
+      <div className="container dark-sec-inner">
         <div className="enclave-topbar">
           <div>
             <span className="eyebrow">Explore by Location</span>

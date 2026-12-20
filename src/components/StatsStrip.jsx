@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { Layers, Gem, Leaf, BarChart2 } from 'lucide-react';
 import { useCardReveal } from '../hooks/useCardReveal';
+import GoldCurvesBg from './GoldCurvesBg';
 
 const PROJECT_HIGHLIGHTS = [
   {
@@ -31,7 +32,8 @@ export default function StatsStrip() {
 
   return (
     <section className="stats-strip">
-      <div className="container">
+      <GoldCurvesBg variant="horizon" />
+      <div className="container dark-sec-inner">
         <div className="stats-grid" ref={gridRef}>
           {PROJECT_HIGHLIGHTS.map(({ icon: Icon, title, desc }) => (
             <div key={title} className="stat-item">

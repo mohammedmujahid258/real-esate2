@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import { ChevronLeft, ChevronRight, Heart, Search } from 'lucide-react';
 import { PROPERTIES } from '../data/properties';
 import { useSectionReveal } from '../hooks/useSectionReveal';
+import GoldCurvesBg from './GoldCurvesBg';
 
 const SLIDES = [
   {
@@ -84,6 +85,7 @@ export default function ArchitecturalCarousel({ onOpenModal }) {
       aria-label="APEX TOWER Architectural Showcase"
     >
       <div className="carousel-backdrop" aria-hidden="true" />
+      <GoldCurvesBg variant="sweeping" />
       <div className="carousel-pedestal" aria-hidden="true" />
 
       <div className="container carousel-inner">

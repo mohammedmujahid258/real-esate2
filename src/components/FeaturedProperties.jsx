@@ -8,6 +8,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { useSectionReveal } from '../hooks/useSectionReveal';
+import GoldCurvesBg from './GoldCurvesBg';
 
 export default function FeaturedProperties({
   properties,
@@ -34,7 +35,8 @@ export default function FeaturedProperties({
 
   return (
     <section id="properties" ref={sectionRef} className="featured-section">
-      <div className="container">
+      <GoldCurvesBg />
+      <div className="container featured-inner">
         <div className="featured-split">
         <div className="featured-split__info">
           <div>

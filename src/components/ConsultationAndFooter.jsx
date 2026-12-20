@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { Phone, Mail, MapPin, ArrowUpRight, User, Instagram, Linkedin, Globe } from 'lucide-react';
 import { useSectionReveal } from '../hooks/useSectionReveal';
+import GoldCurvesBg from './GoldCurvesBg';
 
 export default function ConsultationAndFooter({ onShowToast }) {
   const consultRef = useRef(null);
@@ -113,8 +114,9 @@ export default function ConsultationAndFooter({ onShowToast }) {
         </div>
       </section>
 
-      <footer className="footer" ref={footerRef}>
-        <div className="container">
+      <footer className="footer dark-curves-sec" ref={footerRef}>
+        <GoldCurvesBg variant="footer" />
+        <div className="container dark-sec-inner">
           <div className="footer__grid">
             <div className="footer__brand">
               <div className="footer__logo">

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Quote } from 'lucide-react';
 import { TESTIMONIALS } from '../data/properties';
 import { useSectionReveal } from '../hooks/useSectionReveal';
+import GoldCurvesBg from './GoldCurvesBg';
 
 export default function Testimonials() {
   const sectionRef = useRef(null);
@@ -21,7 +22,18 @@ export default function Testimonials() {
 
   return (
     <section id="stories" ref={sectionRef} className="section section--charcoal stories-sec">
-      <div className="container">
+      <GoldCurvesBg />
+      <div className="stories-bg-media" aria-hidden="true">
+        <img
+          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
+          alt=""
+          loading="lazy"
+          className="stories-bg-media__img"
+        />
+        <div className="stories-bg-media__fade" />
+      </div>
+
+      <div className="container stories-inner">
         <div className="stories-grid">
           <div className="stories-head">
             <span className="eyebrow">Client Stories</span>
@@ -36,7 +48,7 @@ export default function Testimonials() {
                 aria-label="Previous testimonial"
                 className="circle-arrow"
               >
-                <ArrowLeft size={16} />
+                <ArrowLeft size={16} strokeWidth={1.6} />
               </button>
               <button
                 type="button"
@@ -44,13 +56,13 @@ export default function Testimonials() {
                 aria-label="Next testimonial"
                 className="circle-arrow"
               >
-                <ArrowRight size={16} />
+                <ArrowRight size={16} strokeWidth={1.6} />
               </button>
             </div>
           </div>
 
           <div className="stories-quote">
-            <Quote size={36} className="stories-quote__icon" />
+            <Quote size={36} strokeWidth={1.6} className="stories-quote__icon" />
             <p className="stories-quote__text">{current.quote}</p>
             <div className="stories-quote__meta">
               <span className="stories-quote__line" />
@@ -59,15 +71,6 @@ export default function Testimonials() {
                 <p className="stories-quote__loc">{current.location}</p>
               </div>
             </div>
-          </div>
-
-          <div className="stories-media">
-            <img
-              src="/aurelia-standard-interior.jpg"
-              alt="Luxury residence living room"
-              loading="lazy"
-              className="stories-media__img"
-            />
           </div>
         </div>
       </div>
