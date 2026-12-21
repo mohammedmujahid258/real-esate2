@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function Hero() {
   const heroRef = useRef(null);
+  const videoRef = useRef(null);
   const parallaxRef = useRef(null);
   const scrimRef = useRef(null);
   const contentRef = useRef(null);
@@ -18,71 +19,120 @@ export default function Hero() {
   );
 
   useEffect(() => {
-    const mm = gsap.matchMedia();
+    const video = videoRef.current;
+    const heroEl = heroRef.current;
+    if (!video || !heroEl) return;
 
-    mm.add(
-      {
-        isDesktop: '(min-width: 769px)',
-        isMobile: '(max-width: 768px)',
-        reduceMotion: '(prefers-reduced-motion: reduce)',
-      },
-      (context) => {
-        const { isDesktop, reduceMotion } = context.conditions;
-        if (reduceMotion) return;
+    let mm;
+    let rafId = null;
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.7,
-            invalidateOnRefresh: true,
-          },
-        });
+    const setupScrollVideo = () => {
+      if (mm) mm.revert();
 
-        tl.fromTo(
-          parallaxRef.current,
-          { yPercent: -2, scale: 1.04 },
-          {
-            yPercent: isDesktop ? 10 : 5,
-            scale: isDesktop ? 1.14 : 1.09,
-            ease: 'none',
-          },
-          0
-        )
-          .fromTo(
+      video.pause();
+      const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 0;
+
+      mm = gsap.matchMedia();
+
+      mm.add(
+        {
+          isDesktop: '(min-width: 769px)',
+          isMobile: '(max-width: 768px)',
+          reduceMotion: '(prefers-reduced-motion: reduce)',
+        },
+        (context) => {
+          const { isDesktop, reduceMotion } = context.conditions;
+          if (reduceMotion) return;
+
+          const playhead = { time: 0 };
+          let pendingTime = null;
+
+          const syncFrame = () => {
+            rafId = null;
+            if (pendingTime === null || !video) return;
+            if (!video.seeking && Math.abs(video.currentTime - pendingTime) > 0.015) {
+              video.currentTime = pendingTime;
+            }
+          };
+
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: heroEl,
+              start: 'top top',
+              end: () => `+=${Math.round(window.innerHeight * (isDesktop ? 1.8 : 1.4))}`,
+              pin: true,
+              pinSpacing: true,
+              anticipatePin: 1,
+              scrub: 0.35,
+              invalidateOnRefresh: true,
+              onUpdate: () => {
+                if (!duration) return;
+                pendingTime = Math.min(Math.max(playhead.time, 0), duration);
+                if (!rafId) {
+                  rafId = requestAnimationFrame(syncFrame);
+                }
+              },
+            },
+          });
+
+          if (duration > 0) {
+            tl.to(
+              playhead,
+              {
+                time: duration,
+                ease: 'none',
+                duration: 1,
+              },
+              0
+            );
+          }
+
+          tl.fromTo(
             scrimRef.current,
             { opacity: 0.72 },
             {
-              opacity: 0.94,
+              opacity: 0.9,
               ease: 'none',
+              duration: 1,
             },
             0
-          )
-          .fromTo(
+          ).fromTo(
             contentRef.current,
             { y: 0, opacity: 1 },
             {
-              y: isDesktop ? -28 : -14,
-              opacity: 0.45,
+              y: isDesktop ? -24 : -12,
+              opacity: 0.55,
               ease: 'none',
+              duration: 1,
             },
             0
           );
-      },
-      heroRef
-    );
+        },
+        heroRef
+      );
+
+      ScrollTrigger.refresh();
+    };
+
+    if (video.readyState >= 1) {
+      setupScrollVideo();
+    } else {
+      video.addEventListener('loadedmetadata', setupScrollVideo, { once: true });
+    }
 
     return () => {
-      mm.revert();
+      video.removeEventListener('loadedmetadata', setupScrollVideo);
+      if (rafId) cancelAnimationFrame(rafId);
+      if (mm) mm.revert();
     };
-  }, []);
+  }, [videoSrc]);
 
   return (
     <section id="hero" className="hero" ref={heroRef}>
       <HeroVideoBackground
         src={videoSrc}
         poster="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=85"
+        videoRef={videoRef}
         parallaxRef={parallaxRef}
         scrimRef={scrimRef}
       />
