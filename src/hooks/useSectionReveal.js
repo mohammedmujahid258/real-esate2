@@ -30,48 +30,74 @@ export function useSectionReveal(sectionRef, options = {}) {
       const headings = headingSelector
         ? gsap.utils.toArray(headingSelector, section)
         : [];
-      if (headings.length) {
-        gsap.fromTo(
-          headings,
-          { opacity: 0, y: 34 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.75,
-            stagger: 0.1,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 86%',
-              toggleActions: 'play none none reverse',
-              invalidateOnRefresh: true,
-            },
-          }
-        );
-      }
-
       const paragraphs = paragraphSelector
         ? gsap.utils.toArray(paragraphSelector, section)
         : [];
-      if (paragraphs.length) {
-        gsap.fromTo(
-          paragraphs,
-          { opacity: 0, y: 20 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.75,
-            delay: 0.08,
-            stagger: 0.08,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 85%',
-              toggleActions: 'play none none reverse',
-              invalidateOnRefresh: true,
+      const blocks = blockSelector
+        ? gsap.utils.toArray(blockSelector, section)
+        : [];
+
+      if (headings.length || paragraphs.length || blocks.length) {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 96%',
+            end: 'top 30%',
+            scrub: 0.8,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        if (headings.length) {
+          tl.fromTo(
+            headings,
+            { opacity: 0, y: 28, scale: 0.985 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.65,
+              stagger: 0.08,
+              ease: 'power1.out',
+              force3D: true,
             },
-          }
-        );
+            0
+          );
+        }
+
+        if (paragraphs.length) {
+          tl.fromTo(
+            paragraphs,
+            { opacity: 0, y: 22, scale: 0.99 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.65,
+              stagger: 0.08,
+              ease: 'power1.out',
+              force3D: true,
+            },
+            0.16
+          );
+        }
+
+        if (blocks.length) {
+          tl.fromTo(
+            blocks,
+            { opacity: 0, y: 30, scale: 0.975 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.65,
+              stagger: 0.1,
+              ease: 'power1.out',
+              force3D: true,
+            },
+            0.3
+          );
+        }
       }
 
       const images = imageSelector
@@ -92,34 +118,10 @@ export function useSectionReveal(sectionRef, options = {}) {
             .fromTo(
               img,
               { scale: 1.0 },
-              { scale: 1.06, ease: 'sine.inOut', duration: 0.65 }
+              { scale: 1.06, ease: 'sine.inOut', duration: 0.65, force3D: true }
             )
-            .to(img, { scale: 1.02, ease: 'sine.out', duration: 0.35 });
+            .to(img, { scale: 1.02, ease: 'sine.out', duration: 0.35, force3D: true });
         });
-      }
-
-      const blocks = blockSelector
-        ? gsap.utils.toArray(blockSelector, section)
-        : [];
-      if (blocks.length) {
-        gsap.fromTo(
-          blocks,
-          { opacity: 0, y: 40, scale: 0.97 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.8,
-            stagger: 0.12,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 86%',
-              toggleActions: 'play none none reverse',
-              invalidateOnRefresh: true,
-            },
-          }
-        );
       }
 
       if (bgParallax) {

@@ -4,6 +4,7 @@ export default function HeroVideoBackground({
   videoRef,
   parallaxRef,
   scrimRef,
+  frameRef,
 }) {
   return (
     <div className="hero__media" aria-hidden="true">
@@ -19,6 +20,11 @@ export default function HeroVideoBackground({
         />
       </div>
       <div className="hero__scrim" ref={scrimRef} />
+      <div className="hero__arch-frame" ref={frameRef}>
+        <span className="hero__arch-line hero__arch-line--v1" />
+        <span className="hero__arch-line hero__arch-line--v2" />
+        <span className="hero__arch-line hero__arch-line--h1" />
+      </div>
       <div className="hero__bottom-fade" />
     </div>
   );

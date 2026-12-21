@@ -3,7 +3,10 @@ import { Phone, Mail, MapPin, ArrowUpRight, User, Instagram, Linkedin, Globe } f
 import { useSectionReveal } from '../hooks/useSectionReveal';
 import GoldCurvesBg from './GoldCurvesBg';
 
-export default function ConsultationAndFooter({ onShowToast }) {
+export default function ConsultationAndFooter({
+  selectedResidence,
+  onShowToast,
+}) {
   const consultRef = useRef(null);
   const footerRef = useRef(null);
 
@@ -31,7 +34,9 @@ export default function ConsultationAndFooter({ onShowToast }) {
     setEmail('');
     onShowToast(
       'Consultation Confirmed',
-      'Thank you. A Senior Property Advisor will reach out within 2 hours.'
+      selectedResidence
+        ? `Thank you. A Senior Property Advisor will reach out within 2 hours regarding ${selectedResidence.title}.`
+        : 'Thank you. A Senior Property Advisor will reach out within 2 hours.'
     );
   };
 
@@ -54,11 +59,38 @@ export default function ConsultationAndFooter({ onShowToast }) {
         <div className="container consult-inner">
           <div className="consultation-strip">
             <div className="consultation-strip__head">
-              <span className="eyebrow eyebrow--dark">Private Consultation</span>
+              <span className="eyebrow eyebrow--dark">Reserve Apartment</span>
               <h2 className="section-title section-title--dark">
                 Find Your Next <br />
                 Private Residence
               </h2>
+              {selectedResidence && (
+                <div
+                  key={`reserve-${selectedResidence.id}`}
+                  className="reserve-preview slide-fade-in"
+                >
+                  <div className="reserve-preview__media">
+                    <img
+                      src={selectedResidence.image}
+                      alt={selectedResidence.title}
+                      className="reserve-preview__img"
+                    />
+                  </div>
+                  <div className="reserve-preview__meta">
+                    <div>
+                      <p className="reserve-preview__title">
+                        {selectedResidence.title}
+                      </p>
+                      <p className="reserve-preview__loc">
+                        {selectedResidence.location}
+                      </p>
+                    </div>
+                    <span className="reserve-preview__price">
+                      {selectedResidence.priceLabel}
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="consultation-strip__right">

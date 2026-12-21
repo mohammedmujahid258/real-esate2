@@ -16,6 +16,7 @@ import Toast from './components/Toast';
 export default function App() {
   const [selectedProperty, setSelectedProperty] = useState(null);
   const [spotlightIndex, setSpotlightIndex] = useState(0);
+  const [selectedResidence, setSelectedResidence] = useState(PROPERTIES[0]);
   const [toast, setToast] = useState({
     visible: false,
     title: 'Request Confirmed',
@@ -46,6 +47,13 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const handleSelectResidence = useCallback((property, idx) => {
+    setSpotlightIndex(idx);
+    setSelectedResidence(property);
+    const el = document.getElementById('consultation');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }, []);
+
   const handleModalInquiry = (title) => {
     setSelectedProperty(null);
     showToast(
@@ -64,13 +72,17 @@ export default function App() {
           properties={PROPERTIES}
           spotlightIndex={spotlightIndex}
           onChangeSpotlight={setSpotlightIndex}
+          onSelectResidence={handleSelectResidence}
           onOpenModal={setSelectedProperty}
         />
         <ArchitecturalCarousel onOpenModal={setSelectedProperty} />
         <Neighborhoods onSelectCity={handleSelectCity} />
         <EmiCalculator />
         <Testimonials />
-        <ConsultationAndFooter onShowToast={showToast} />
+        <ConsultationAndFooter
+          selectedResidence={selectedResidence}
+          onShowToast={showToast}
+        />
       </main>
       <PropertyModal
         property={selectedProperty}

@@ -11,13 +11,58 @@ export default function Hero() {
   const videoRef = useRef(null);
   const parallaxRef = useRef(null);
   const scrimRef = useRef(null);
-  const contentRef = useRef(null);
+  const frameRef = useRef(null);
+  const headlineRef = useRef(null);
+  const dockRef = useRef(null);
+  const progressBarRef = useRef(null);
   const [videoSrc] = useState(() =>
     typeof window !== 'undefined' && window.innerWidth < 768
       ? '/hero-combined-mobile.mp4'
       : '/hero-combined.mp4'
   );
 
+  // Carefully timed cinematic opening reveal on mount
+  useEffect(() => {
+    const heroEl = heroRef.current;
+    if (!heroEl) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+
+    const ctx = gsap.context(() => {
+      const lines = gsap.utils.toArray('.hero__line-inner', heroEl);
+      const meta = gsap.utils.toArray('.hero__eyebrow-row, .hero__dock', heroEl);
+
+      gsap.fromTo(
+        lines,
+        { yPercent: 110, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 1.05,
+          stagger: 0.11,
+          ease: 'power3.out',
+          delay: 0.12,
+        }
+      );
+
+      gsap.fromTo(
+        meta,
+        { y: 18, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.9,
+          stagger: 0.12,
+          ease: 'power2.out',
+          delay: 0.35,
+        }
+      );
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  // Scroll-synchronized video scrubbing & multi-layer architectural depth
   useEffect(() => {
     const video = videoRef.current;
     const heroEl = heroRef.current;
@@ -30,7 +75,8 @@ export default function Hero() {
       if (mm) mm.revert();
 
       video.pause();
-      const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 0;
+      const duration =
+        Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 0;
 
       mm = gsap.matchMedia();
 
@@ -63,9 +109,13 @@ export default function Hero() {
               pin: true,
               pinSpacing: true,
               anticipatePin: 1,
-              scrub: 0.35,
+              refreshPriority: 10,
+              scrub: 0.4,
               invalidateOnRefresh: true,
-              onUpdate: () => {
+              onUpdate: (self) => {
+                if (progressBarRef.current) {
+                  progressBarRef.current.style.transform = `scaleX(${self.progress})`;
+                }
                 if (!duration) return;
                 pendingTime = Math.min(Math.max(playhead.time, 0), duration);
                 if (!rafId) {
@@ -88,25 +138,58 @@ export default function Hero() {
           }
 
           tl.fromTo(
-            scrimRef.current,
-            { opacity: 0.72 },
+            parallaxRef.current,
+            { yPercent: 0 },
             {
-              opacity: 0.9,
+              yPercent: isDesktop ? 4 : 2,
               ease: 'none',
               duration: 1,
             },
             0
-          ).fromTo(
-            contentRef.current,
-            { y: 0, opacity: 1 },
-            {
-              y: isDesktop ? -24 : -12,
-              opacity: 0.55,
-              ease: 'none',
-              duration: 1,
-            },
-            0
-          );
+          )
+            .fromTo(
+              frameRef.current,
+              { opacity: 0.85, scale: 1 },
+              {
+                opacity: 0.35,
+                scale: 1.02,
+                ease: 'none',
+                duration: 1,
+              },
+              0
+            )
+            .fromTo(
+              scrimRef.current,
+              { opacity: 0.78 },
+              {
+                opacity: 0.94,
+                ease: 'none',
+                duration: 1,
+              },
+              0
+            )
+            .fromTo(
+              headlineRef.current,
+              { y: 0, opacity: 1 },
+              {
+                y: isDesktop ? -34 : -18,
+                opacity: 0.35,
+                ease: 'none',
+                duration: 1,
+              },
+              0
+            )
+            .fromTo(
+              dockRef.current,
+              { y: 0, opacity: 1 },
+              {
+                y: isDesktop ? -14 : -8,
+                opacity: 0.55,
+                ease: 'none',
+                duration: 1,
+              },
+              0
+            );
         },
         heroRef
       );
@@ -135,6 +218,7 @@ export default function Hero() {
         videoRef={videoRef}
         parallaxRef={parallaxRef}
         scrimRef={scrimRef}
+        frameRef={frameRef}
       />
 
       <div className="hero__rail" aria-hidden="true">
@@ -144,30 +228,54 @@ export default function Hero() {
         <span className="hero__rail-item">04</span>
       </div>
 
-      <div className="container hero__content" ref={contentRef}>
-        <div className="hero__copy animate-fade-up">
-          <span className="eyebrow">LUXURY REAL ESTATE ADVISORY</span>
+      <div className="container hero__stage">
+        <div className="hero__eyebrow-row">
+          <span className="eyebrow">APEX TOWER · PRIVATE COLLECTION</span>
+          <span className="hero__edition-tag">48 FLOORS · SKYLINE RESIDENCES</span>
+        </div>
+
+        <div className="hero__headline-wrap" ref={headlineRef}>
           <h1 className="hero__title">
-            Residences of <br />
-            Architectural <br />
-            <span className="hero__title-accent">Distinction</span>
-          </h1>
-          <p className="hero__subtitle">
-            Curated luxury homes, private estates, and signature residences
-            across India’s most coveted neighborhoods.
-          </p>
-          <div className="hero__actions">
-            <a href="#properties" className="btn btn--gold btn--pill">
-              Explore Residences
-              <ArrowUpRight size={15} />
-            </a>
-            <a href="#properties" className="hero__film-link">
-              <span className="hero__film-icon">
-                <Play size={12} strokeWidth={1.6} />
+            <span className="hero__line">
+              <span className="hero__line-inner">Residences of</span>
+            </span>
+            <span className="hero__line">
+              <span className="hero__line-inner">Architectural</span>
+            </span>
+            <span className="hero__line">
+              <span className="hero__line-inner hero__title-accent">
+                Distinction
               </span>
-              <span>Watch the Film</span>
-              <span className="hero__film-time">1:28</span>
-            </a>
+            </span>
+          </h1>
+        </div>
+
+        <div className="hero__dock" ref={dockRef}>
+          <div className="hero__dock-left">
+            <p className="hero__subtitle">
+              Curated luxury homes, private estates, and signature residences
+              across India’s most coveted neighborhoods.
+            </p>
+            <div className="hero__actions">
+              <a href="#properties" className="btn btn--gold btn--pill">
+                Explore Residences
+                <ArrowUpRight size={15} />
+              </a>
+              <a href="#showcase" className="hero__film-link">
+                <span className="hero__film-icon">
+                  <Play size={12} strokeWidth={1.6} />
+                </span>
+                <span>Watch the Film</span>
+                <span className="hero__film-time">1:28</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="hero__scroll-cue" aria-hidden="true">
+            <span className="hero__scroll-label">SCROLL TO ASCEND</span>
+            <div className="hero__scroll-track">
+              <span className="hero__scroll-fill" ref={progressBarRef} />
+            </div>
           </div>
         </div>
       </div>

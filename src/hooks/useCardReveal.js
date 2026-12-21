@@ -25,33 +25,25 @@ export function useCardReveal(containerRef, selector, deps = []) {
     }
 
     const ctx = gsap.context(() => {
-      gsap.set(cards, { opacity: 0, y: 28, scale: 0.97 });
-
-      ScrollTrigger.batch(cards, {
-        start: 'top 92%',
-        interval: 0.12,
-        batchMax: 4,
-        onEnter: (batch) =>
-          gsap.to(batch, {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.9,
-            stagger: 0.14,
-            ease: 'power2.out',
-            overwrite: 'auto',
-          }),
-        onLeaveBack: (batch) =>
-          gsap.to(batch, {
-            opacity: 0,
-            y: 28,
-            scale: 0.97,
-            duration: 0.55,
-            stagger: 0.06,
-            ease: 'power2.inOut',
-            overwrite: 'auto',
-          }),
-      });
+      gsap.fromTo(
+        cards,
+        { opacity: 0, y: 24, scale: 0.97 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          stagger: 0.12,
+          ease: 'power2.out',
+          force3D: true,
+          scrollTrigger: {
+            trigger: container,
+            start: 'top 94%',
+            end: 'top 46%',
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
     }, containerRef);
 
     const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());

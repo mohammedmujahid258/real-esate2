@@ -25,6 +25,7 @@ export default function FeaturedProperties({
   properties,
   spotlightIndex,
   onChangeSpotlight,
+  onSelectResidence,
   onOpenModal,
 }) {
   const sectionRef = useRef(null);
@@ -107,7 +108,11 @@ export default function FeaturedProperties({
               <button
                 key={item.id}
                 type="button"
-                onClick={() => onChangeSpotlight(idx)}
+                onClick={() =>
+                  onSelectResidence
+                    ? onSelectResidence(item, idx)
+                    : onChangeSpotlight(idx)
+                }
                 className={`sequence-card ${
                   idx === currentIdx ? 'sequence-card--active' : ''
                 }`}
