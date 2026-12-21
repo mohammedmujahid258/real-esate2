@@ -1,7 +1,6 @@
 export default function HeroVideoBackground({
   src = '/hero-combined.mp4',
   poster,
-  videoRef,
   parallaxRef,
   scrimRef,
 }) {
@@ -9,9 +8,10 @@ export default function HeroVideoBackground({
     <div className="hero__media" aria-hidden="true">
       <div className="hero__video-parallax" ref={parallaxRef}>
         <video
-          ref={videoRef}
           src={src}
           poster={poster}
+          autoPlay
+          loop
           muted
           playsInline
           preload="auto"

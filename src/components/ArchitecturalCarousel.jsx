@@ -13,6 +13,8 @@ const SLIDES = [
     image:
       'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=85',
     propertyIndex: 5,
+    objectPosition: '50% 45%',
+    imageScale: 1,
   },
   {
     id: 'apex-pavilion',
@@ -21,6 +23,8 @@ const SLIDES = [
     subtitle: 'Double-height living spaces with private landscaped courtyards.',
     image: PROPERTIES[0].image,
     propertyIndex: 0,
+    objectPosition: '55% 50%',
+    imageScale: 1,
   },
   {
     id: 'apex-penthouse',
@@ -29,6 +33,8 @@ const SLIDES = [
     subtitle: 'Explore panoramic horizons through light, stone and form.',
     image: PROPERTIES[1].image,
     propertyIndex: 1,
+    objectPosition: '48% 42%',
+    imageScale: 1,
   },
   {
     id: 'apex-interiors',
@@ -37,6 +43,8 @@ const SLIDES = [
     subtitle: 'Warm timber accents, natural daylight and serene proportions.',
     image: '/aurelia-standard-interior.jpg',
     propertyIndex: 2,
+    objectPosition: '50% 55%',
+    imageScale: 1,
   },
   {
     id: 'apex-progress',
@@ -45,6 +53,8 @@ const SLIDES = [
     subtitle: 'Precision-engineered tower floors and acoustic facade glazing.',
     image: PROPERTIES[3].image,
     propertyIndex: 3,
+    objectPosition: '52% 48%',
+    imageScale: 1,
   },
 ];
 
@@ -81,12 +91,10 @@ export default function ArchitecturalCarousel({ onOpenModal }) {
     <section
       id="showcase"
       ref={sectionRef}
-      className="section carousel-section"
+      className="section carousel-section dark-curves-sec"
       aria-label="APEX TOWER Architectural Showcase"
     >
-      <div className="carousel-backdrop" aria-hidden="true" />
       <GoldCurvesBg variant="sweeping" />
-      <div className="carousel-pedestal" aria-hidden="true" />
 
       <div className="container carousel-inner">
         {/* Floating Pill Sub-Navbar */}
@@ -163,6 +171,10 @@ export default function ArchitecturalCarousel({ onOpenModal }) {
                   src={slide.image}
                   alt={slide.title}
                   loading="lazy"
+                  style={{
+                    objectPosition: slide.objectPosition,
+                    transform: `scale(${isCenter ? slide.imageScale : 1})`,
+                  }}
                   className="carousel-card__img"
                 />
                 <div className="carousel-card__scrim" />

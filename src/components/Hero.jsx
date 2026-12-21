@@ -8,7 +8,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function Hero() {
   const heroRef = useRef(null);
-  const videoRef = useRef(null);
   const parallaxRef = useRef(null);
   const scrimRef = useRef(null);
   const contentRef = useRef(null);
@@ -19,41 +18,6 @@ export default function Hero() {
   );
 
   useEffect(() => {
-    gsap.ticker.lagSmoothing(0);
-    const video = videoRef.current;
-    if (!video) return;
-
-    video.pause();
-
-    let pendingTime = null;
-    const applySeek = (t) => {
-      const dur = video.duration;
-      if (!Number.isFinite(dur) || dur <= 0) return;
-      const clamped = Math.max(0, Math.min(dur - 0.04, t));
-      if (Math.abs(video.currentTime - clamped) < 0.012) return;
-      if (video.seeking) {
-        pendingTime = clamped;
-        return;
-      }
-      video.currentTime = clamped;
-    };
-
-    const onSeeked = () => {
-      if (pendingTime !== null) {
-        const next = pendingTime;
-        pendingTime = null;
-        applySeek(next);
-      }
-    };
-
-    const onLoadedMetadata = () => {
-      video.pause();
-      ScrollTrigger.refresh();
-    };
-
-    video.addEventListener('seeked', onSeeked);
-    video.addEventListener('loadedmetadata', onLoadedMetadata);
-
     const mm = gsap.matchMedia();
 
     mm.add(
@@ -70,50 +34,28 @@ export default function Hero() {
           scrollTrigger: {
             trigger: heroRef.current,
             start: 'top top',
-            end: isDesktop ? '+=200%' : '+=150%',
-            pin: true,
-            pinSpacing: true,
-            anticipatePin: 1,
-            scrub: 0.25,
+            end: 'bottom top',
+            scrub: 0.7,
             invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              const dur =
-                Number.isFinite(video.duration) && video.duration > 0
-                  ? video.duration
-                  : 9;
-              applySeek(self.progress * dur);
-            },
           },
         });
 
         tl.fromTo(
           parallaxRef.current,
-          { yPercent: 0, scale: 1.0 },
+          { yPercent: -2, scale: 1.04 },
           {
-            yPercent: isDesktop ? 2 : 1,
-            scale: isDesktop ? 1.12 : 1.07,
-            ease: 'sine.inOut',
-            duration: 0.75,
+            yPercent: isDesktop ? 10 : 5,
+            scale: isDesktop ? 1.14 : 1.09,
+            ease: 'none',
           },
           0
         )
-          .to(
-            parallaxRef.current,
-            {
-              yPercent: isDesktop ? 3 : 1.5,
-              scale: isDesktop ? 1.08 : 1.04,
-              ease: 'sine.out',
-              duration: 0.25,
-            },
-            0.75
-          )
           .fromTo(
             scrimRef.current,
             { opacity: 0.72 },
             {
               opacity: 0.94,
-              ease: 'sine.inOut',
-              duration: 1,
+              ease: 'none',
             },
             0
           )
@@ -121,10 +63,9 @@ export default function Hero() {
             contentRef.current,
             { y: 0, opacity: 1 },
             {
-              y: isDesktop ? -20 : -10,
-              opacity: 0.88,
-              ease: 'sine.out',
-              duration: 1,
+              y: isDesktop ? -28 : -14,
+              opacity: 0.45,
+              ease: 'none',
             },
             0
           );
@@ -133,8 +74,6 @@ export default function Hero() {
     );
 
     return () => {
-      video.removeEventListener('seeked', onSeeked);
-      video.removeEventListener('loadedmetadata', onLoadedMetadata);
       mm.revert();
     };
   }, []);
@@ -144,7 +83,6 @@ export default function Hero() {
       <HeroVideoBackground
         src={videoSrc}
         poster="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=85"
-        videoRef={videoRef}
         parallaxRef={parallaxRef}
         scrimRef={scrimRef}
       />

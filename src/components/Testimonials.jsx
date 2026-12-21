@@ -61,7 +61,7 @@ export default function Testimonials() {
             </div>
           </div>
 
-          <div className="stories-quote">
+          <div key={`story-${activeIdx}`} className="stories-quote slide-fade-in">
             <Quote size={36} strokeWidth={1.6} className="stories-quote__icon" />
             <p className="stories-quote__text">{current.quote}</p>
             <div className="stories-quote__meta">

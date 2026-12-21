@@ -42,11 +42,12 @@ export default function Neighborhoods({ onSelectCity }) {
   useSectionReveal(sectionRef, {
     headingSelector: '.eyebrow, .section-title',
     paragraphSelector: '.enclave-panel__desc',
-    imageSelector: '.enclave-showcase__img',
+    imageSelector: '',
   });
 
   const current = NEIGHBORHOODS[activeIdx];
   const extra = ENCLAVE_DETAILS[current.city] || {};
+  const isCharminar = current.image.includes('charminar');
 
   const prev = () =>
     setActiveIdx((i) => (i - 1 + NEIGHBORHOODS.length) % NEIGHBORHOODS.length);
@@ -89,17 +90,18 @@ export default function Neighborhoods({ onSelectCity }) {
         </div>
 
         <div className="enclave-showcase">
-          <div className="enclave-showcase__media">
+          <div className={`enclave-showcase__media${isCharminar ? ' enclave-showcase__media--charminar' : ''}`}>
             <img
+              key={`city-img-${current.city}`}
               src={current.image}
               alt={`${current.name}, ${current.region}`}
               loading="lazy"
-              className="enclave-showcase__img"
+              className={`enclave-showcase__img slide-fade-in${isCharminar ? ' enclave-showcase__img--charminar' : ''}`}
             />
             <div className="enclave-showcase__fade" aria-hidden="true" />
           </div>
 
-          <div className="enclave-panel">
+          <div key={`city-panel-${current.city}`} className="enclave-panel slide-fade-in">
             <div>
               <h3 className="enclave-panel__title">{current.region}</h3>
               <p className="enclave-panel__desc">{extra.desc}</p>
@@ -126,10 +128,11 @@ export default function Neighborhoods({ onSelectCity }) {
           <div className="enclave-aside">
             <div className="enclave-aside__thumb-wrap">
               <img
+                key={`city-thumb-${current.city}`}
                 src={extra.thumb}
                 alt={`${current.name} architecture`}
                 loading="lazy"
-                className="enclave-aside__thumb"
+                className="enclave-aside__thumb slide-fade-in"
               />
             </div>
             <div className="enclave-arrows">

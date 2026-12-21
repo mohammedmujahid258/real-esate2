@@ -32,30 +32,30 @@ export default function GoldCurvesBg({ variant = 'default' }) {
     >
       <defs>
         <radialGradient id={arcFill} cx="62%" cy="52%" r="70%">
-          <stop offset="0%" stopColor="#2A2620" stopOpacity="0.62" />
-          <stop offset="55%" stopColor="#1D1B17" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#141412" stopOpacity="0" />
+          <stop offset="0%" stopColor="#1E2226" stopOpacity="0.62" />
+          <stop offset="55%" stopColor="#15181B" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#111315" stopOpacity="0" />
         </radialGradient>
 
         <linearGradient id={arcRim} x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#B89B72" stopOpacity="0.06" />
-          <stop offset="48%" stopColor="#B89B72" stopOpacity="0.28" />
-          <stop offset="88%" stopColor="#C9A36B" stopOpacity="0.42" />
-          <stop offset="100%" stopColor="#B89B72" stopOpacity="0.12" />
+          <stop offset="0%" stopColor="#C5A46D" stopOpacity="0.06" />
+          <stop offset="48%" stopColor="#C5A46D" stopOpacity="0.28" />
+          <stop offset="88%" stopColor="#C5A46D" stopOpacity="0.42" />
+          <stop offset="100%" stopColor="#C5A46D" stopOpacity="0.12" />
         </linearGradient>
 
         <radialGradient id={bottomGlow} cx="35%" cy="100%" r="45%">
-          <stop offset="0%" stopColor="#B89B72" stopOpacity="0.16" />
-          <stop offset="60%" stopColor="#8C6E45" stopOpacity="0.05" />
-          <stop offset="100%" stopColor="#141412" stopOpacity="0" />
+          <stop offset="0%" stopColor="#C5A46D" stopOpacity="0.14" />
+          <stop offset="60%" stopColor="#8F7346" stopOpacity="0.04" />
+          <stop offset="100%" stopColor="#111315" stopOpacity="0" />
         </radialGradient>
 
         <linearGradient id={bottomLine} x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#B89B72" stopOpacity="0.02" />
-          <stop offset="22%" stopColor="#B89B72" stopOpacity="0.34" />
-          <stop offset="42%" stopColor="#D4BA93" stopOpacity="0.52" />
-          <stop offset="68%" stopColor="#B89B72" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#B89B72" stopOpacity="0.02" />
+          <stop offset="0%" stopColor="#C5A46D" stopOpacity="0.02" />
+          <stop offset="22%" stopColor="#C5A46D" stopOpacity="0.32" />
+          <stop offset="42%" stopColor="#D6B985" stopOpacity="0.48" />
+          <stop offset="68%" stopColor="#C5A46D" stopOpacity="0.2" />
+          <stop offset="100%" stopColor="#C5A46D" stopOpacity="0.02" />
         </linearGradient>
       </defs>
 

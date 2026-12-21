@@ -13,9 +13,20 @@ const NAV_ITEMS = [
 export default function Navbar({ onResetFilter }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeTarget, setActiveTarget] = useState('');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const sectionIds = ['properties', 'neighborhoods', 'calculator', 'stories'];
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const y = window.scrollY + 140;
+      let current = '';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= y) current = id;
+      }
+      setActiveTarget(current);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -71,6 +82,7 @@ export default function Navbar({ onResetFilter }) {
             <a
               key={item.label}
               href={`#${item.target}`}
+              className={activeTarget === item.target ? 'nav-link--active' : ''}
               onClick={(e) => navigateTo(e, item.target, item.reset)}
             >
               {item.label}
