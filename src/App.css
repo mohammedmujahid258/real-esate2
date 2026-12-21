@@ -395,54 +395,31 @@ video {
   object-fit: cover;
   object-position: center;
   backface-visibility: hidden;
+  filter: brightness(1.06) contrast(1.02) saturate(0.98);
 }
 .hero__scrim {
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: linear-gradient(
-      90deg,
-      rgba(23, 23, 21, 0.86) 0%,
-      rgba(23, 23, 21, 0.52) 45%,
-      rgba(23, 23, 21, 0.14) 100%
+  background: radial-gradient(
+      ellipse at 72% 44%,
+      rgba(201, 163, 107, 0.09) 0%,
+      transparent 58%
     ),
-    linear-gradient(180deg, rgba(23, 23, 21, 0.35) 0%, transparent 30%, rgba(23, 23, 21, 0.72) 100%);
+    linear-gradient(
+      90deg,
+      rgba(23, 23, 21, 0.78) 0%,
+      rgba(23, 23, 21, 0.4) 44%,
+      rgba(23, 23, 21, 0.08) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(23, 23, 21, 0.36) 0%,
+      transparent 24%,
+      transparent 74%,
+      var(--charcoal) 100%
+    );
   pointer-events: none;
-}
-.hero__arch-frame {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-}
-.hero__arch-line {
-  position: absolute;
-  background: rgba(201, 163, 107, 0.16);
-}
-.hero__arch-line--v1 {
-  top: 0;
-  bottom: 0;
-  left: clamp(1.5rem, 6vw, 5rem);
-  width: 1px;
-}
-.hero__arch-line--v2 {
-  top: 0;
-  bottom: 0;
-  right: clamp(1.5rem, 6vw, 5rem);
-  width: 1px;
-}
-.hero__arch-line--h1 {
-  left: 0;
-  right: 0;
-  bottom: clamp(8.5rem, 18vh, 11.5rem);
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(201, 163, 107, 0.22) 18%,
-    rgba(201, 163, 107, 0.18) 82%,
-    transparent 100%
-  );
 }
 .hero__bottom-fade {
   position: absolute;
@@ -490,112 +467,39 @@ video {
   position: relative;
   z-index: 10;
   width: 100%;
-  min-height: calc(100vh - 8.5rem);
-  min-height: calc(100svh - 8.5rem);
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-top: 1.5rem;
-  padding-bottom: 0.75rem;
-}
-.hero__eyebrow-row {
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(234, 224, 210, 0.12);
 }
-.hero__edition-tag {
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(234, 224, 210, 0.68);
-}
-.hero__headline-wrap {
-  margin: auto 0;
-  padding: clamp(1.5rem, 4vh, 3rem) 0;
-  max-width: 58rem;
+.hero__copy {
+  max-width: 38rem;
 }
 .hero__title {
   font-family: var(--serif);
-  font-size: clamp(2.85rem, 6.4vw, 6.1rem);
+  font-size: clamp(2.35rem, 4.2vw, 3.85rem);
   font-weight: 400;
   color: #ffffff;
-  line-height: 0.96;
-  letter-spacing: -0.025em;
-}
-.hero__line {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.08em;
-}
-.hero__line-inner {
-  display: inline-block;
-  will-change: transform, opacity;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin-top: 0.9rem;
 }
 .hero__title-accent {
   font-style: italic;
-  color: var(--gold);
-  padding-left: clamp(0rem, 4vw, 4.5rem);
-}
-.hero__dock {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem 2.5rem;
-  padding-top: 1.5rem;
-}
-.hero__dock-left {
-  max-width: 34rem;
+  color: var(--ivory);
 }
 .hero__subtitle {
-  font-size: clamp(0.94rem, 1.25vw, 1.1rem);
-  color: var(--ivory);
-  opacity: 0.86;
+  margin-top: 1.35rem;
+  font-size: clamp(0.92rem, 1.15vw, 1.04rem);
+  color: rgba(234, 224, 210, 0.82);
   font-weight: 300;
-  line-height: 1.68;
+  max-width: 31rem;
+  line-height: 1.72;
 }
 .hero__actions {
-  margin-top: 1.5rem;
+  margin-top: 1.85rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1.25rem 1.5rem;
-}
-.hero__scroll-cue {
-  display: none;
-}
-@media (min-width: 768px) {
-  .hero__scroll-cue {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.6rem;
-    min-width: 11rem;
-  }
-}
-.hero__scroll-label {
-  font-size: 0.65rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(234, 224, 210, 0.7);
-}
-.hero__scroll-track {
-  width: 100%;
-  height: 1px;
-  background: rgba(234, 224, 210, 0.22);
-  overflow: hidden;
-}
-.hero__scroll-fill {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--gold);
-  transform-origin: left center;
-  transform: scaleX(0);
 }
 .hero__film-link {
   display: inline-flex;
